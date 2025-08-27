@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="text-center">
+    <h1 class="mb-4">🏥 Welcome to E-Hospitality</h1>
+    <p class="lead">A digital platform for Patients, Doctors, and Administrators</p>
+  </div>
+
+  <div class="row mt-5">
+    <!-- Patients -->
+    <div class="col-md-4">
+      <div class="card shadow-lg rounded-3 mb-4">
+        <div class="card-body text-center">
+          <h4 class="card-title">👤 Patients</h4>
+          <p class="card-text">Register and manage patients.</p>
+          <a href="/patients/register/" class="btn btn-primary btn-sm">Register Patient</a>
+          <a href="/patients/list/" class="btn btn-outline-primary btn-sm">List Patients</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doctors -->
+    <div class="col-md-4">
+      <div class="card shadow-lg rounded-3 mb-4">
+        <div class="card-body text-center">
+          <h4 class="card-title">🩺 Doctors</h4>
+          <p class="card-text">Register doctors and view doctor list.</p>
+          <a href="/doctors/register/" class="btn btn-success btn-sm">Register Doctor</a>
+          <a href="/doctors/list/" class="btn btn-outline-success btn-sm">List Doctors</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Facilities -->
+    <div class="col-md-4">
+      <div class="card shadow-lg rounded-3 mb-4">
+        <div class="card-body text-center">
+          <h4 class="card-title">🏢 Facilities</h4>
+          <p class="card-text">Add and manage hospital facilities.</p>
+          <a href="/facilities/add/" class="btn btn-info btn-sm">Add Facility</a>
+          <a href="/facilities/list/" class="btn btn-outline-info btn-sm">List Facilities</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="/api/" class="btn btn-dark">🔗 API Explorer</a>
+    <a href="/admin/" class="btn btn-warning">⚙️ Admin Panel</a>
+  </div>
+</div>
+{% endblock %}
