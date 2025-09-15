@@ -11,7 +11,7 @@ def register_doctor(request):
         form = DoctorForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('/doctors/list/')
+            return redirect('doctors/list/')
     else:
         form = DoctorForm()
     return render(request, 'doctors/register.html', {'form': form})
@@ -19,7 +19,8 @@ def register_doctor(request):
 def list_doctors(request):
     doctors = Doctor.objects.all()
     return render(request, 'doctors/list.html', {'doctors': doctors})
-
+def register(request):
+    return render(request, 'doctors/register.html')
 
 class DoctorViewSet(viewsets.ModelViewSet):
     queryset = Doctor.objects.all()

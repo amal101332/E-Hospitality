@@ -6,7 +6,7 @@ from doctors.views import DoctorViewSet, PrescriptionViewSet
 from admins.views import FacilityViewSet
 from django.shortcuts import render
 
-# homepage view
+
 def home(request):
     return render(request, 'home.html')
 
@@ -23,5 +23,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
     path('', home),
-    path('patients',include('patients.urls')),
+    path('patients/',include('patients.urls')),
 ]

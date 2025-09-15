@@ -7,19 +7,27 @@ from doctors.views import DoctorViewSet, PrescriptionViewSet
 from admins.views import FacilityViewSet
 
 router = DefaultRouter()
-router.register('patients', PatientViewSet)
-router.register('appointments', AppointmentViewSet)
-router.register('billings', BillingViewSet)
-router.register('doctors', DoctorViewSet)
-router.register('prescriptions', PrescriptionViewSet)
-router.register('facilities', FacilityViewSet)
+router.register('api/patients', PatientViewSet)
+router.register('api/appointments', AppointmentViewSet)
+router.register('api/billings', BillingViewSet)
+router.register('api/doctors', DoctorViewSet)
+router.register('api/prescriptions', PrescriptionViewSet)
+router.register('api/facilities', FacilityViewSet)
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('api/', include(router.urls)),
-    path('', views.home, name='home'),
-    path('patients/', include('patients.urls')),
-    path('doctors/', include('doctors.urls')),
-    path('facilities/', include('admins.urls')),
 
+    path('api/admin/', admin.site.urls),
+
+
+    path('', views.home, name='home'),
+
+
+    path('api/patients/', include('patients.urls')),
+    path('api/doctors/', include('doctors.urls')),
+    path('api/appointments/', include('appointments.urls')),
+    path('api/billing/', include('billing.urls')),
+    path('api/facilities/', include('facilities.urls')),
+
+
+    path('api/', include('api.urls')),
 ]
